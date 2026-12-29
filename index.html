@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapple Lane And Them, Auto Active Countdown New Year, Poly Vs. Mono, Non-Marriage Vs. Divorce, Dating SPG Scams All Population 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================================
+       ROOT DESIGN TOKENS & NEON CYBERPUNK THEME
+       ========================================================================= */
+    :root {
+      --bg-void: #04050d;
+      --bg-panel: rgba(10, 14, 30, 0.72);
+      --border-dim: rgba(255, 255, 255, 0.12);
+      --neon-b1: #ff2a85; /* Branch 1: Mapple Lane / Poly Horror - Magenta/Pink */
+      --neon-b2: #00f0ff; /* Branch 2: Countdown New Year - Electric Cyan */
+      --neon-b3: #a855f7; /* Branch 3: Poly vs Mono Archives - Violet/Purple */
+      --neon-b4: #facc15; /* Branch 4: Dating SPG & Zite - Solar Gold */
+      --neon-doom: #ff4500;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .font-orbitron {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* Full-screen animated cosmic canvas behind UI */
+    #cosmicCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* Subtle cyberpunk scanline overlay */
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.12) 0px,
+        rgba(0, 0, 0, 0.12) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      opacity: 0.45;
+    }
+
+    /* Main app wrapper */
+    #appWrapper {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 4rem 1rem;
+      transition: transform 0.25s ease-out;
+      transform-style: preserve-3d;
+    }
+
+    /* VR 3D Mode classes */
+    body.vr-active {
+      perspective: 1200px;
+    }
+    body.vr-active .branch-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    body.vr-active .vr-badge {
+      background: rgba(0, 240, 255, 0.25);
+      border-color: #00f0ff;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.6);
+    }
+
+    /* Glass panel styling */
+    .cyber-panel {
+      background: var(--bg-panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-dim);
+      border-radius: 1.25rem;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Glowing animated header title */
+    .hero-title {
+      background: linear-gradient(90deg, #00f0ff, #ff2a85, #a855f7, #facc15, #00f0ff);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: neonShift 8s linear infinite;
+      text-shadow: 0 0 28px rgba(0, 240, 255, 0.25);
+    }
+
+    @keyframes neonShift {
+      0% { background-position: 0% center; }
+      100% { background-position: 300% center; }
+    }
+
+    /* Branch container cards */
+    .branch-section {
+      border-radius: 1.25rem;
+      padding: 1.25rem;
+      background: rgba(8, 12, 26, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--branch-color, #00f0ff);
+      box-shadow: 0 0 22px color-mix(in srgb, var(--branch-color, #00f0ff) 20%, transparent);
+      transition: all 2s ease;
+    }
+
+    .branch-section:hover {
+      box-shadow: 0 0 38px color-mix(in srgb, var(--branch-color, #00f0ff) 45%, transparent),
+                  inset 0 0 18px color-mix(in srgb, var(--branch-color, #00f0ff) 15%, transparent);
+    }
+
+    /* Flexbox Table Grid for Links */
+    .flex-links-table {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      width: 100%;
+    }
+
+    /* MANDATORY 2-SECOND EASE NEON GLOW HOVER BUTTON/CARD */
+    .neon-link-card {
+      flex: 1 1 calc(33.333% - 1rem);
+      min-width: 260px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.15rem 1.2rem;
+      border-radius: 1rem;
+      background: rgba(15, 20, 42, 0.85);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 2s ease;
+      transform: translateY(0) scale(1);
+    }
+
+    .neon-link-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 1rem;
+      background: radial-gradient(circle at top left, var(--branch-color, #00f0ff), transparent 65%);
+      opacity: 0;
+      transition: opacity 2s ease;
+      pointer-events: none;
+    }
+
+    .neon-link-card:hover,
+    .neon-link-card:focus-visible {
+      border-color: var(--branch-color, #00f0ff);
+      background: rgba(20, 26, 58, 0.95);
+      box-shadow:
+        0 0 15px var(--branch-color, #00f0ff),
+        0 0 38px color-mix(in srgb, var(--branch-color, #00f0ff) 65%, transparent),
+        inset 0 0 22px color-mix(in srgb, var(--branch-color, #00f0ff) 30%, transparent);
+      transform: translateY(-5px) scale(1.02);
+      outline: none;
+    }
+
+    .neon-link-card:hover::before,
+    .neon-link-card:focus-visible::before {
+      opacity: 0.22;
+    }
+
+    /* Power effect buttons */
+    .power-btn {
+      padding: 0.5rem 0.9rem;
+      border-radius: 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(18, 24, 48, 0.8);
+      color: #fff;
+      cursor: pointer;
+      transition: all 2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .power-btn:hover {
+      border-color: var(--btn-glow, #00f0ff);
+      box-shadow: 0 0 18px var(--btn-glow, #00f0ff), inset 0 0 12px color-mix(in srgb, var(--btn-glow, #00f0ff) 40%, transparent);
+      transform: translateY(-2px);
+    }
+
+    /* Control toggle pills */
+    .ctrl-pill {
+      padding: 0.45rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 23, 42, 0.85);
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .ctrl-pill.active {
+      border-color: #00f0ff;
+      background: rgba(0, 240, 255, 0.18);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.5);
+    }
+
+    /* =========================================================================
+       PORTAL BROWSER MODAL (Pops up below header)
+       ========================================================================= */
+    #portalBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 4, 12, 0.78);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    #portalBackdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #portalDialog {
+      width: 100%;
+      max-width: 1280px;
+      height: 82vh;
+      max-height: 820px;
+      background: rgba(7, 10, 24, 0.96);
+      border: 2px solid var(--active-portal-color, #00f0ff);
+      border-radius: 1.5rem 1.5rem 1rem 1rem;
+      box-shadow:
+        0 -8px 45px color-mix(in srgb, var(--active-portal-color, #00f0ff) 45%, transparent),
+        0 0 80px rgba(0, 0, 0, 0.9);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(80px) scale(0.96);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #portalBackdrop.open #portalDialog {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .neon-link-card {
+        flex: 1 1 calc(50% - 0.75rem);
+        min-width: 220px;
+      }
+      #portalDialog {
+        height: 86vh;
+      }
+    }
+    @media (max-width: 600px) {
+      .neon-link-card {
+        flex: 1 1 100%;
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Full-screen Animated Cosmic Canvas (Aurora, Hamewave, Lightning, Meteors, Fireworks, Doom Mage) -->
+  <canvas id="cosmicCanvas"></canvas>
+  <div class="scanlines"></div>
+
+  <!-- Main Application Container -->
+  <div id="appWrapper">
+    <!-- Top Header & Controls -->
+    <header class="cyber-panel p-5 sm:p-6 mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-orbitron uppercase tracking-widest text-cyan-300">
+            <span class="px-2.5 py-1 rounded-full border border-cyan-400/50 bg-cyan-500/10">CYBER-PORTAL v2026</span>
+            <span class="px-2.5 py-1 rounded-full border border-pink-400/50 bg-pink-500/10 text-pink-300" id="liveClock">00:00:00</span>
+            <span class="px-2.5 py-1 rounded-full border border-amber-400/50 bg-amber-500/10 text-amber-300">Clicks: <strong id="clickCount">0</strong></span>
+            <span class="px-2.5 py-1 rounded-full border border-purple-400/50 bg-purple-500/10 text-purple-300" id="hoverEffectLabel">Hover FX: Aurora</span>
+          </div>
+          <h1 class="font-orbitron font-black text-xl sm:text-2xl lg:text-3xl leading-tight hero-title">
+            Mapple Lane And Them, Auto Active Countdown New Year, Poly Vs. Mono, Non-Marriage Vs. Divorce, Dating SPG Scams All Population 2026
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Click any Flexbox Branch Title below to open the <span class="text-cyan-300 font-semibold">In-App Portal Browser</span> with AI Voice narration. Click <span class="text-pink-300 font-semibold">outside the portal</span> to trigger <span class="text-amber-300 font-semibold">Fireworks explosion + SFX</span>!
+          </p>
+        </div>
+
+        <!-- Audio / Voice / VR Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="toggleVoiceBtn" class="ctrl-pill active" title="Toggle AI Voice Narration">
+            <span>🗣️</span> AI Voice: <span id="voiceState">ON</span>
+          </button>
+          <select id="voicePersonaSelect" class="ctrl-pill bg-slate-900 text-xs outline-none cursor-pointer" title="Select AI Voice Persona">
+            <option value="auto">Persona: Auto-Rotate</option>
+          </select>
+          <button id="toggleMusicBtn" class="ctrl-pill" title="Toggle Cosmic Synth Background Music">
+            <span>🎵</span> Music: <span id="musicState">OFF</span>
+          </button>
+          <button id="toggleSfxBtn" class="ctrl-pill active" title="Toggle Hover & Click Sound Effects">
+            <span>🔊</span> SFX: <span id="sfxState">ON</span>
+          </button>
+          <button id="toggleVrBtn" class="ctrl-pill vr-badge" title="Toggle 3D VR Perspective Parallax Mode">
+            <span>🥽</span> VR Mode: <span id="vrState">OFF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Manual Power Effect Bar -->
+      <div class="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-orbitron uppercase tracking-wider text-slate-400 mr-1">Mage Powers:</span>
+        <button class="power-btn" style="--btn-glow: #00f0ff" onclick="triggerPower('aurora')">🌌 Aurora Borealis</button>
+        <button class="power-btn" style="--btn-glow: #38bdf8" onclick="triggerPower('hamewave')">🌊 Hamewave Beam</button>
+        <button class="power-btn" style="--btn-glow: #facc15" onclick="triggerPower('lightning')">⚡ Lightning Meteor</button>
+        <button class="power-btn" style="--btn-glow: #ff2a85" onclick="triggerPower('fireworks')">🎆 Fireworks Burst</button>
+        <button class="power-btn" style="--btn-glow: #ff4500" onclick="triggerPower('doom')">🔥 Prometheum Doom Mage</button>
+        <button class="power-btn ml-auto" style="--btn-glow: #a855f7" onclick="clearHistory()">🗑️ Reset Counter</button>
+      </div>
+    </header>
+
+    <!-- Dynamic Flexbox Branches Container -->
+    <main id="branchesContainer" class="space-y-6"></main>
+
+    <!-- Footer Status -->
+    <footer class="mt-8 text-center text-xs text-slate-400">
+      <p>Organized into 4 Branches &amp; Classes Distributors • 16 Interactive Links • All Audio &amp; Visual FX synthesized locally via Web Audio &amp; HTML5 Canvas</p>
+    </footer>
+  </div>
+
+  <!-- In-App Portal Browser Dialog (Pops up below) -->
+  <div id="portalBackdrop" aria-hidden="true">
+    <div id="portalDialog" role="dialog" aria-modal="true" aria-labelledby="portalTitle">
+      <!-- Portal Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-slate-900/95 border-b border-white/15">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="inline-flex h-3 w-3 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] shrink-0"></span>
+          <div class="min-w-0">
+            <div id="portalBranchBadge" class="text-[10px] font-orbitron uppercase tracking-widest text-cyan-300 truncate">BRANCH</div>
+            <h2 id="portalTitle" class="text-sm sm:text-base font-bold text-white truncate">Portal Title</h2>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="portalSpeakBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-600/30 border border-purple-400/50 text-purple-200 hover:bg-purple-500/40 transition">🗣️ Speak</button>
+          <button id="portalReloadBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600/30 border border-cyan-400/50 text-cyan-200 hover:bg-cyan-500/40 transition">🔄 Reload</button>
+          <a id="portalExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/25 border border-amber-400/50 text-amber-200 hover:bg-amber-500/40 transition">↗ Open New Tab</a>
+          <button id="portalCloseBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600/40 border border-rose-400/60 text-white hover:bg-rose-500/70 transition">✕ Close</button>
+        </div>
+      </div>
+
+      <!-- URL Address Bar -->
+      <div class="px-4 py-1.5 bg-black/50 border-b border-white/10 text-[11px] font-mono text-slate-400 truncate flex items-center justify-between gap-2">
+        <span id="portalUrlDisplay" class="truncate">https://...</span>
+        <span class="text-[10px] text-pink-300 shrink-0 hidden sm:inline">Tip: Click outside this box for Fireworks! 🎆</span>
+      </div>
+
+      <!-- Live Iframe Browser -->
+      <div class="relative flex-1 w-full bg-slate-950">
+        <iframe id="portalIframe" src="about:blank" class="w-full h-full border-0" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"></iframe>
+        <div id="portalHint" class="pointer-events-none absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-black/75 border border-white/15 text-[11px] text-slate-300 backdrop-blur">
+          If site blocks embedding, click <strong>Open New Tab</strong> above.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. DATA: BRANCHES & CLASSES DISTRIBUTORS (ALL 16 LINKS)
+       ========================================================================= */
+    const BRANCHES = [
+      {
+        id: 'branch-1',
+        name: 'BRANCH 1 — CLASS: Mapple Lane & Poly Game (Horror / Consent / Lore)',
+        shortClass: 'Class: Mapple Lane / Poly Horror',
+        color: '#ff2a85',
+        icon: '🏚️',
+        links: [
+          { num: 1, title: 'Consent Poly Game: Fair Rules & Single Safe', url: 'https://ragesband1.github.io/December-28-2026-Consent-Poly-Game-Fair-Rules-Single-Safe/', tag: 'Game / Consent' },
+          { num: 2, title: 'Ano Gagawin Kapag May Ibang BF Yung Jowas Ko (Take Note)', url: 'https://ragesband1.github.io/December-28-2026-Ano-Gagawin-Kapag-May-Ibang-BF-Yung-Jowas-Ko-Take-Note/', tag: 'Guide / Note' },
+          { num: 3, title: 'MEGA V3 MMFF Doom Poly Horror: 5 Utos & Expensive Candy', url: 'https://ragesband1.github.io/December-28-2026-MEGA-V3-MMFF-Doom-Poly-Horror-5-Utos-Pride-Expensive-Candy-Mahal-Ko-Sila/', tag: 'MEGA V3 Horror' },
+          { num: 4, title: 'Maple Lane Horror Polyamory: Expensive Candy Portal', url: 'https://ragesband1.github.io/December-28-2026-Maple-Lane-Horror-Polyamory-Expensive-Candy-Portal/', tag: 'Candy Portal' },
+          { num: 5, title: 'Ang Bahay sa Mapple Lane', url: 'https://ragesband1.github.io/December-28-2026-Ang-Bahay-sa-Mapple-Lane/', tag: 'Lore / Story' },
+          { num: 6, title: 'Dark Poly Maze (Base44 App)', url: 'https://dark-poly-maze.base44.app', tag: 'Maze App' }
+        ]
+      },
+      {
+        id: 'branch-2',
+        name: 'BRANCH 2 — CLASS: Auto Active Countdown New Year (2027–2100)',
+        shortClass: 'Class: Countdown 2027–2100',
+        color: '#00f0ff',
+        icon: '🎆',
+        links: [
+          { num: 7, title: 'Happy New Year 2027 Countdown Fireworks (1HR Jan 1 1PM Ends)', url: 'https://ragesband1.github.io/December-29-2026-Happy-New-Year-2027-Countdown-Fireworks-1HR-Jan-1-1PM-Ends/', tag: '1HR Countdown' },
+          { num: 8, title: 'AUTOACTIVE YEAR 2027–2100 Endless Countdown Fireworks', url: 'https://ragesband1.github.io/December-29-2026-Happy-New-Year-AUTOACTIVE-YEAR-2027-to-2100-Endless-Countdown-Fireworks/', tag: 'Endless 2100' },
+          { num: 9, title: 'New Year 2027 Countdown & 2000–2026 History Archive', url: 'https://ragesband1.github.io/December-29-2026-New-Year-2027-Countdown-And-2000-2026-History-Archive/', tag: 'Archive + NY' }
+        ]
+      },
+      {
+        id: 'branch-3',
+        name: 'BRANCH 3 — CLASS: Poly Vs. Mono & Non-Marriage Vs. Divorce Archives',
+        shortClass: 'Class: History Archives 2000–2026',
+        color: '#a855f7',
+        icon: '📜',
+        links: [
+          { num: 10, title: 'Table Histories: Polygamy vs Monogamy Population 2000–2026', url: 'https://ragesband1.github.io/December-29-2026-Table-Histories-Per-Year-Polygamy-vs-Monogamy-Population-2000-2026-Dating-Apps/', tag: 'Population Data' },
+          { num: 11, title: 'Table Histories No Skips 2000–2026 (All Asian Doom Voices)', url: 'https://ragesband1.github.io/December-29-2026-Table-Histories-No-Skips-2000-2026-Copy-Paste-All-Asian-Doom-Voices/', tag: 'Doom Voices' },
+          { num: 12, title: 'Kasal, Polygamy, Diborsyo at Online Dating 2000–2026', url: 'https://ragesband1.github.io/December-29-2026-Kasal-Polygamy-Diborsyo-at-Online-Dating-2000-2026/', tag: 'PH / Global' }
+        ]
+      },
+      {
+        id: 'branch-4',
+        name: 'BRANCH 4 — CLASS: Dating SPG Scams & Zite Portals (2026)',
+        shortClass: 'Class: Zite Portals / SPG 2026',
+        color: '#facc15',
+        icon: '🌀',
+        links: [
+          { num: 13, title: 'Zite Portal Alpha (c4m6n9jzkk)', url: 'https://c4m6n9jzkk.zite.so/', tag: 'Zite Alpha' },
+          { num: 14, title: 'Zite Portal Beta (ok1aiyrrzf)', url: 'https://ok1aiyrrzf.zite.so', tag: 'Zite Beta' },
+          { num: 15, title: 'Zite Portal Gamma (5cqey6k9ba)', url: 'https://5cqey6k9ba.zite.so', tag: 'Zite Gamma' },
+          { num: 16, title: 'Zite Portal Delta (sv9f9vhbqd)', url: 'https://sv9f9vhbqd.zite.so', tag: 'Zite Delta' }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       2. STATE & LOCALSTORAGE
+       ========================================================================= */
+    let voiceEnabled = true;
+    let sfxEnabled = true;
+    let musicEnabled = false;
+    let vrEnabled = false;
+    let hoverCycleIndex = 0;
+    let personaRotateIndex = 0;
+    let activePortalInfo = null;
+    let clickCounter = parseInt(localStorage.getItem('mapple_portal_clicks') || '0', 10);
+
+    const HOVER_POWERS = ['aurora', 'hamewave', 'lightning'];
+    const HOVER_LABELS = {
+      aurora: 'Aurora Borealis',
+      hamewave: 'Hamewave Beam',
+      lightning: 'Lightning Meteor'
+    };
+
+    document.getElementById('clickCount').textContent = clickCounter;
+
+    function incrementClicks() {
+      clickCounter += 1;
+      localStorage.setItem('mapple_portal_clicks', String(clickCounter));
+      document.getElementById('clickCount').textContent = clickCounter;
+    }
+
+    function clearHistory() {
+      clickCounter = 0;
+      localStorage.setItem('mapple_portal_clicks', '0');
+      document.getElementById('clickCount').textContent = '0';
+      playSfx('aurora');
+    }
+
+    /* Live Clock */
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('liveClock').textContent = now.toLocaleTimeString('en-US', { hour12: true });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    /* =========================================================================
+       3. WEB AUDIO API SYNTHESIZER (SFX + COSMIC MUSIC LOOP)
+       ========================================================================= */
+    let audioCtx = null;
+    let musicInterval = null;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playSfx(type) {
+      if (!sfxEnabled) return;
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      if (type === 'aurora') {
+        // Shimmering cosmic chime
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.04);
+          gain.gain.setValueAtTime(0.001, now + i * 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + i * 0.04 + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.04 + 0.55);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now + i * 0.04);
+          osc.stop(now + i * 0.04 + 0.6);
+        });
+      } else if (type === 'hamewave') {
+        // Energy charge-up sweep
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(110, now);
+        osc.frequency.exponentialRampToValueAtTime(640, now + 0.45);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.05, now + 0.25);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1200, now);
+        osc.connect(filter).connect(gain).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.52);
+      } else if (type === 'lightning' || type === 'doom') {
+        // Thunder crack / apocalyptic bass boom
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type === 'doom' ? 'sawtooth' : 'triangle';
+        osc.frequency.setValueAtTime(type === 'doom' ? 95 : 180, now);
+        osc.frequency.exponentialRampToValueAtTime(28, now + 0.55);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.62);
+      } else if (type === 'portal') {
+        // Sci-fi warp open
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.25);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.38);
+      } else if (type === 'fireworks') {
+        // Fireworks boom + crackle noise burst
+        const bufferSize = ctx.sampleRate * 0.45;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.12));
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(900, now);
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        noise.connect(filter).connect(gain).connect(ctx.destination);
+        noise.start(now);
+
+        // Low boom
+        const boom = ctx.createOscillator();
+        const bGain = ctx.createGain();
+        boom.frequency.setValueAtTime(140, now);
+        boom.frequency.exponentialRampToValueAtTime(32, now + 0.4);
+        bGain.gain.setValueAtTime(0.16, now);
+        bGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+        boom.connect(bGain).connect(ctx.destination);
+        boom.start(now);
+        boom.stop(now + 0.48);
+      }
+    }
+
+    function toggleMusic() {
+      musicEnabled = !musicEnabled;
+      document.getElementById('musicState').textContent = musicEnabled ? 'ON' : 'OFF';
+      document.getElementById('toggleMusicBtn').classList.toggle('active', musicEnabled);
+
+      if (musicEnabled) {
+        const ctx = ensureAudio();
+        const notes = [110, 130.81, 164.81, 196, 146.83, 174.61, 220, 164.81];
+        let step = 0;
+        musicInterval = setInterval(() => {
+          if (!musicEnabled || !ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(notes[step % notes.length], now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.032, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.5);
+          step++;
+        }, 420);
+      } else if (musicInterval) {
+        clearInterval(musicInterval);
+        musicInterval = null;
+      }
+    }
+
+    /* =========================================================================
+       4. MULTI-PERSONA AI VOICES (WEB SPEECH API)
+       ========================================================================= */
+    let availableVoices = [];
+    const VOICE_PERSONAS = [
+      { label: 'Mage Narrator (Deep)', pitch: 0.72, rate: 0.94 },
+      { label: 'Cyber AI Guide (Crisp)', pitch: 1.15, rate: 1.08 },
+      { label: 'Arcade Host (Hyper)', pitch: 1.32, rate: 1.15 },
+      { label: 'Cosmic Oracle (Mystic)', pitch: 0.88, rate: 0.88 }
+    ];
+
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) return;
+      availableVoices = window.speechSynthesis.getVoices();
+      const sel = document.getElementById('voicePersonaSelect');
+      sel.innerHTML = '<option value="auto">Persona: Auto-Rotate</option>';
+      VOICE_PERSONAS.forEach((p, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = p.label;
+        sel.appendChild(opt);
+      });
+    }
+    populateVoices();
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    function speakText(text) {
+      if (!voiceEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const selected = document.getElementById('voicePersonaSelect').value;
+        const pIdx = selected === 'auto' ? (personaRotateIndex++ % VOICE_PERSONAS.length) : parseInt(selected, 10);
+        const persona = VOICE_PERSONAS[pIdx] || VOICE_PERSONAS[0];
+        utter.pitch = persona.pitch;
+        utter.rate = persona.rate;
+        if (availableVoices.length > 0) {
+          utter.voice = availableVoices[pIdx % availableVoices.length];
+        }
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Silently ignore if speech synthesis is blocked
+      }
+    }
+
+    /* =========================================================================
+       5. RENDER FLEXBOX BRANCHES & CARDS
+       ========================================================================= */
+    function renderBranches() {
+      const container = document.getElementById('branchesContainer');
+      container.innerHTML = '';
+
+      BRANCHES.forEach((branch) => {
+        const section = document.createElement('section');
+        section.className = 'branch-section branch-card';
+        section.style.setProperty('--branch-color', branch.color);
+
+        const header = document.createElement('div');
+        header.className = 'flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-white/10';
+        header.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">${branch.icon}</span>
+            <h2 class="font-orbitron font-bold text-sm sm:text-base tracking-wide" style="color: ${branch.color}; text-shadow: 0 0 12px ${branch.color}88;">
+              ${branch.name}
+            </h2>
+          </div>
+          <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-white/5 border border-white/15 text-slate-300">
+            ${branch.links.length} Portal Links
+          </span>
+        `;
+
+        const flexTable = document.createElement('div');
+        flexTable.className = 'flex-links-table';
+
+        branch.links.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'neon-link-card';
+          btn.style.setProperty('--branch-color', branch.color);
+          btn.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-orbitron font-bold px-2 py-0.5 rounded-md bg-black/40 border border-white/15" style="color: ${branch.color}">#${String(item.num).padStart(2, '0')}</span>
+                <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/5 text-slate-300">${item.tag}</span>
+              </div>
+              <h3 class="text-sm sm:text-[15px] font-bold text-white leading-snug mb-2">${item.title}</h3>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10 text-[11px] text-slate-400">
+              <span class="truncate font-mono">${item.url.replace(/^https?:\/\//, '')}</span>
+              <span class="font-semibold shrink-0" style="color: ${branch.color}">OPEN ↗</span>
+            </div>
+          `;
+
+          // Hover triggers rotating Aurora / Hamewave / Lightning Meteor FX + SFX
+          btn.addEventListener('mouseenter', () => {
+            const power = HOVER_POWERS[hoverCycleIndex % HOVER_POWERS.length];
+            hoverCycleIndex++;
+            document.getElementById('hoverEffectLabel').textContent = 'Hover FX: ' + HOVER_LABELS[power];
+            triggerPower(power, true);
+          });
+
+          // Click opens In-App Portal Browser + AI Voice + Warp SFX
+          btn.addEventListener('click', () => {
+            incrementClicks();
+            playSfx('portal');
+            triggerPower('aurora', true);
+            openPortal(branch, item);
+            speakText(`Opening ${item.title}, under ${branch.shortClass}.`);
+          });
+
+          flexTable.appendChild(btn);
+        });
+
+        section.appendChild(header);
+        section.appendChild(flexTable);
+        container.appendChild(section);
+      });
+    }
+
+    /* =========================================================================
+       6. IN-APP PORTAL BROWSER MODAL LOGIC
+       ========================================================================= */
+    const portalBackdrop = document.getElementById('portalBackdrop');
+    const portalDialog = document.getElementById('portalDialog');
+    const portalIframe = document.getElementById('portalIframe');
+    const portalTitle = document.getElementById('portalTitle');
+    const portalBranchBadge = document.getElementById('portalBranchBadge');
+    const portalUrlDisplay = document.getElementById('portalUrlDisplay');
+    const portalExternalLink = document.getElementById('portalExternalLink');
+
+    function openPortal(branch, item) {
+      activePortalInfo = { branch, item };
+      portalDialog.style.setProperty('--active-portal-color', branch.color);
+      portalBranchBadge.textContent = branch.shortClass;
+      portalBranchBadge.style.color = branch.color;
+      portalTitle.textContent = item.title;
+      portalUrlDisplay.textContent = item.url;
+      portalExternalLink.href = item.url;
+      portalIframe.src = item.url;
+      portalBackdrop.classList.add('open');
+      portalBackdrop.setAttribute('aria-hidden', 'false');
+    }
+
+    function closePortal(withFireworks = true) {
+      if (!portalBackdrop.classList.contains('open')) return;
+      portalBackdrop.classList.remove('open');
+      portalBackdrop.setAttribute('aria-hidden', 'true');
+      setTimeout(() => {
+        portalIframe.src = 'about:blank';
+      }, 320);
+
+      if (withFireworks) {
+        playSfx('fireworks');
+        spawnFireworksBurst(window.innerWidth * 0.25, window.innerHeight * 0.35);
+        spawnFireworksBurst(window.innerWidth * 0.5, window.innerHeight * 0.28);
+        spawnFireworksBurst(window.innerWidth * 0.75, window.innerHeight * 0.38);
+      }
+    }
+
+    // Clicking outside the dialog box closes it with Fireworks + SFX!
+    portalBackdrop.addEventListener('click', (e) => {
+      if (e.target === portalBackdrop) {
+        closePortal(true);
+      }
+    });
+    document.getElementById('portalCloseBtn').addEventListener('click', () => closePortal(true));
+    document.getElementById('portalReloadBtn').addEventListener('click', () => {
+      if (activePortalInfo) {
+        portalIframe.src = activePortalInfo.item.url;
+        playSfx('portal');
+      }
+    });
+    document.getElementById('portalSpeakBtn').addEventListener('click', () => {
+      if (activePortalInfo) {
+        speakText(`${activePortalInfo.item.title}. ${activePortalInfo.branch.shortClass}.`);
+      }
+    });
+
+    /* Control Toggles */
+    document.getElementById('toggleVoiceBtn').addEventListener('click', () => {
+      voiceEnabled = !voiceEnabled;
+      document.getElementById('voiceState').textContent = voiceEnabled ? 'ON' : 'OFF';
+      document.getElementById('toggleVoiceBtn').classList.toggle('active', voiceEnabled);
+      if (!voiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+    });
+    document.getElementById('toggleSfxBtn').addEventListener('click', () => {
+      sfxEnabled = !sfxEnabled;
+      document.getElementById('sfxState').textContent = sfxEnabled ? 'ON' : 'OFF';
+      document.getElementById('toggleSfxBtn').classList.toggle('active', sfxEnabled);
+    });
+    document.getElementById('toggleMusicBtn').addEventListener('click', toggleMusic);
+    document.getElementById('toggleVrBtn').addEventListener('click', () => {
+      vrEnabled = !vrEnabled;
+      document.body.classList.toggle('vr-active', vrEnabled);
+      document.getElementById('vrState').textContent = vrEnabled ? 'ON' : 'OFF';
+      document.getElementById('toggleVrBtn').classList.toggle('active', vrEnabled);
+      if (!vrEnabled) {
+        document.getElementById('appWrapper').style.transform = '';
+      }
+    });
+
+    /* VR 3D Parallax Mouse Tracking */
+    window.addEventListener('mousemove', (e) => {
+      if (!vrEnabled) return;
+      const rx = ((e.clientY / window.innerHeight) - 0.5) * -8;
+      const ry = ((e.clientX / window.innerWidth) - 0.5) * 8;
+      document.getElementById('appWrapper').style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+    });
+
+    /* =========================================================================
+       7. COSMIC CANVAS ENGINE (Aurora, Stars, Meteors, Lightning, Hamewave,
+          Fireworks, Prometheum Doom Mage)
+       ========================================================================= */
+    const canvas = document.getElementById('cosmicCanvas');
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0;
+
+    function resizeCanvas() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const stars = Array.from({ length: 130 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 1.6 + 0.3,
+      a: Math.random(),
+      speed: 0.004 + Math.random() * 0.015
+    }));
+
+    const particles = [];
+    const meteors = [];
+    const beams = [];
+    let auroraBoost = 0;
+    let doomFlash = 0;
+    let lightningBolts = [];
+    let t = 0;
+
+    function spawnFireworksBurst(x, y) {
+      const colors = ['#00f0ff', '#ff2a85', '#facc15', '#a855f7', '#4ade80', '#ffffff'];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 42; i++) {
+        const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.2;
+        const speed = 2 + Math.random() * 6;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 0.014 + Math.random() * 0.015,
+          color,
+          size: 2 + Math.random() * 2.5
+        });
+      }
+    }
+
+    function spawnLightning() {
+      const startX = Math.random() * W;
+      const pts = [{ x: startX, y: 0 }];
+      let cx = startX, cy = 0;
+      while (cy < H * 0.78) {
+        cx += (Math.random() - 0.5) * 70;
+        cy += 35 + Math.random() * 45;
+        pts.push({ x: cx, y: cy });
+      }
+      lightningBolts.push({ pts, life: 1 });
+    }
+
+    function triggerPower(power, subtle = false) {
+      if (!subtle) playSfx(power);
+      else playSfx(power);
+
+      if (power === 'aurora') {
+        auroraBoost = 1;
+      } else if (power === 'hamewave') {
+        beams.push({ y: H * (0.25 + Math.random() * 0.5), life: 1, color: '#00f0ff' });
+      } else if (power === 'lightning') {
+        spawnLightning();
+        meteors.push({ x: Math.random() * W, y: -30, vx: -5 - Math.random() * 4, vy: 8 + Math.random() * 4, life: 1 });
+      } else if (power === 'fireworks') {
+        spawnFireworksBurst(W * (0.2 + Math.random() * 0.6), H * (0.2 + Math.random() * 0.4));
+      } else if (power === 'doom') {
+        doomFlash = 1;
+        spawnLightning();
+        spawnLightning();
+        beams.push({ y: H * 0.5, life: 1, color: '#ff4500' });
+        spawnFireworksBurst(W * 0.5, H * 0.45);
+      }
+    }
+
+    function animate() {
+      t += 0.012;
+      ctx.fillStyle = 'rgba(4, 5, 13, 0.34)';
+      ctx.fillRect(0, 0, W, H);
+
+      // 1. Aurora Borealis Waves
+      const aAlpha = 0.09 + auroraBoost * 0.18;
+      if (auroraBoost > 0) auroraBoost *= 0.96;
+      const auroraColors = ['#00f0ff', '#a855f7', '#ff2a85'];
+      auroraColors.forEach((col, idx) => {
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.35);
+        for (let x = 0; x <= W; x += 36) {
+          const y = H * (0.22 + idx * 0.08) + Math.sin(x * 0.004 + t * (1 + idx * 0.3) + idx) * (48 + auroraBoost * 35);
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(W, H);
+        ctx.lineTo(0, H);
+        ctx.closePath();
+        const grad = ctx.createLinearGradient(0, 0, 0, H * 0.7);
+        grad.addColorStop(0, col);
+        grad.addColorStop(1, 'transparent');
+        ctx.globalAlpha = aAlpha;
+        ctx.fillStyle = grad;
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      // 2. Cosmic Stars
+      stars.forEach((s) => {
+        s.a += s.speed;
+        const alpha = 0.35 + Math.abs(Math.sin(s.a)) * 0.65;
+        ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+        ctx.beginPath();
+        ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 3. Occasional Ambient Meteor
+      if (Math.random() < 0.015) {
+        meteors.push({ x: Math.random() * W, y: -20, vx: -4 - Math.random() * 3, vy: 6 + Math.random() * 3, life: 1 });
+      }
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        const m = meteors[i];
+        m.x += m.vx;
+        m.y += m.vy;
+        m.life -= 0.016;
+        if (m.life <= 0 || m.y > H + 40) {
+          meteors.splice(i, 1);
+          continue;
+        }
+        const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 12, m.y - m.vy * 12);
+        grad.addColorStop(0, '#facc15');
+        grad.addColorStop(1, 'transparent');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(m.x - m.vx * 12, m.y - m.vy * 12);
+        ctx.stroke();
+      }
+
+      // 4. Hamewave Energy Beams
+      for (let i = beams.length - 1; i >= 0; i--) {
+        const b = beams[i];
+        b.life -= 0.025;
+        if (b.life <= 0) {
+          beams.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = b.life * 0.75;
+        const h = 42 * b.life;
+        ctx.fillStyle = b.color;
+        ctx.shadowColor = b.color;
+        ctx.shadowBlur = 35;
+        ctx.fillRect(0, b.y - h / 2, W, h);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, b.y - h / 5, W, h * 0.4);
+        ctx.restore();
+      }
+
+      // 5. Lightning Bolts
+      for (let i = lightningBolts.length - 1; i >= 0; i--) {
+        const bolt = lightningBolts[i];
+        bolt.life -= 0.06;
+        if (bolt.life <= 0) {
+          lightningBolts.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = bolt.life;
+        ctx.strokeStyle = '#fef08a';
+        ctx.shadowColor = '#facc15';
+        ctx.shadowBlur = 22;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        bolt.pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 6. Prometheum Doom Flash
+      if (doomFlash > 0.01) {
+        ctx.fillStyle = `rgba(255, 69, 0, ${doomFlash * 0.28})`;
+        ctx.fillRect(0, 0, W, H);
+        doomFlash *= 0.92;
+      }
+
+      // 7. Fireworks Particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.08; // gravity
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    // Boot Application
+    window.addEventListener('load', () => {
+      renderBranches();
+      animate();
+    });
+  </script>
+</body>
+</html>
